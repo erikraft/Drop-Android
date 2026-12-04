@@ -73,3 +73,11 @@ Do not access, modify, delete, or expose another person's data. Do not perform d
 If testing requires interaction with another device or user, use a controlled test environment whenever possible.
 
 Thank you for helping keep **ErikrafT Drop™ for Android** secure, private, and reliable.
+
+## Browser-console self-XSS protection
+
+The Android app embeds a web service selected by the user. The selected service controls its own website content and browser-console notices; the Android app does not require users to paste scripts or commands into a browser/WebView console to unlock features, authorize transfers, or verify accounts.
+
+Never follow instructions from messages, videos, websites, or people asking you to paste unfamiliar code into a browser developer console. This technique is commonly used to hijack authenticated sessions or expose account data.
+
+When using the official ErikrafT Drop web client, read the [self-XSS safety notice](https://drop.erikraft.com/selfxss.html). For other selected services, rely on that service's independently verified security documentation.
