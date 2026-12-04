@@ -174,6 +174,7 @@ public class MainActivity extends DropPipActivity {
     });
 
     private PermissionRequest pendingPermissionRequest = null;
+    private Runnable pendingCameraAction = null;
 
     private final ActivityResultLauncher<String> cameraPermissionLauncher = registerForActivityResult(new ActivityResultContracts.RequestPermission(), result -> {
         if (pendingPermissionRequest != null) {
@@ -183,6 +184,15 @@ public class MainActivity extends DropPipActivity {
                 pendingPermissionRequest.deny();
             }
             pendingPermissionRequest = null;
+        }
+        if (pendingCameraAction != null) {
+            final Runnable action = pendingCameraAction;
+            pendingCameraAction = null;
+            if (result) {
+                action.run();
+            } else if (binding != null) {
+                Snackbar.make(binding.getRoot(), R.string.camera_permission_required, Snackbar.LENGTH_LONG).show();
+            }
         }
     });
 
@@ -444,12 +454,12 @@ public class MainActivity extends DropPipActivity {
             startActivity(new Intent(this, OnionTransferActivity.class));
             return true;
         } else if (item.getItemId() == R.id.menu_scan_qr) {
-            openWebsiteQrScanner();
+            runWithCameraPermission(this::openWebsiteQrScanner);
             return true;
         } else if (item.getItemId() == R.id.menu_receive_animated_qr) {
             final Intent intent = new Intent(this, QRTransferActivity.class);
             intent.putExtra(QRTransferActivity.EXTRA_MODE, "receive");
-            startActivity(intent);
+            runWithCameraPermission(() -> startActivity(intent));
             return true;
         } else if (item.getItemId() == R.id.menu_settings) {
             final Intent browserIntent = new Intent(MainActivity.this, SettingsActivity.class);
@@ -460,6 +470,15 @@ public class MainActivity extends DropPipActivity {
             return true;
         }
         return super.onOptionsItemSelected(item);
+    }
+
+    private void runWithCameraPermission(final Runnable action) {
+        if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) {
+            action.run();
+            return;
+        }
+        pendingCameraAction = action;
+        cameraPermissionLauncher.launch(Manifest.permission.CAMERA);
     }
 
     /**
