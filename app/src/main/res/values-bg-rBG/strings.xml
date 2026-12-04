@@ -120,6 +120,7 @@
     <!-- QR Transfer -->
     <string name="qr_scan_menu_title">Scan QR Code</string>
     <string name="qr_scan_not_ready">The QR scanner is not available on the selected server.</string>
+    <string name="camera_permission_required">Camera permission is required to scan QR codes.</string>
     <string name="qr_transfer_title">QR Transfer</string>
     <string name="qr_transfer_send_title">Send via Animated QR</string>
     <string name="qr_transfer_receive_title">Receive via Animated QR</string>
